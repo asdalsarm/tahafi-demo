@@ -265,6 +265,31 @@ input[type="date"].input{min-height:46px}
 .note svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px;color:var(--olive)}
 .danger{color:#8E4526;border-color:#D5B49C;background:rgba(168,90,52,.06)}
 
+
+/* ---------- المكتبة: خمسة أسباب ---------- */
+.lib{border:1px solid var(--line-soft);border-radius:3px;background:rgba(255,255,255,.34);
+  padding:13px 15px 12px;margin-bottom:11px}
+.lib h2{font-family:var(--kufi);font-weight:800;font-size:13.5px;line-height:1.6;
+  display:flex;align-items:baseline;gap:8px;color:var(--ink)}
+.lib h2 .n{font-family:var(--naskh);font-weight:600;font-size:18px;color:var(--clay);line-height:1;flex:0 0 auto}
+.lib p{font-size:12.5px;color:var(--ink2);line-height:1.9;margin-top:6px}
+.lib .lab{font-family:var(--kufi);font-size:9px;font-weight:700;color:var(--olive);
+  margin-top:11px;letter-spacing:.2px}
+.lib .signs{list-style:none;padding:0;margin:5px 0 0}
+.lib .signs li{font-size:11.5px;color:var(--ink);line-height:1.8;padding-right:13px;position:relative}
+.lib .signs li::before{content:'';position:absolute;right:0;top:10px;width:6px;height:1px;background:var(--olive)}
+.chk{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;padding:10px 0;
+  border-bottom:1px solid var(--line-soft);font-size:12.5px;line-height:1.8;color:var(--ink2)}
+.chk:last-of-type{border-bottom:0}
+.chk .box{flex:0 0 auto;width:17px;height:17px;border:1px solid var(--line);border-radius:2px;
+  margin-top:3px;display:grid;place-items:center;background:rgba(255,255,255,.5);transition:background .12s}
+.chk .box svg{width:11px;height:11px;color:#F7F2E7;opacity:0}
+.chk[aria-pressed="true"]{color:var(--ink)}
+.chk[aria-pressed="true"] .box{background:var(--olive);border-color:var(--olive)}
+.chk[aria-pressed="true"] .box svg{opacity:1}
+.quiet{font-size:11.5px;color:var(--ink2);line-height:1.9;margin-top:14px;
+  padding-right:11px;border-right:2px solid var(--clay)}
+
 /* ---------- تنبيه ---------- */
 .toast{position:fixed;bottom:78px;right:16px;left:16px;z-index:40;background:var(--ink);color:#F6F0E4;
   padding:11px 14px;border-radius:3px;font-size:12px;text-align:center;max-width:448px;margin:0 auto;
@@ -360,6 +385,8 @@ input[type="date"].input{min-height:46px}
 }
 
 @media (max-width:360px){
+  .nav{padding-left:4px;padding-right:4px}
+  .nav button{font-size:9px;padding:7px 1px;letter-spacing:-.1px}
   .big{font-size:58px}
   .hl b{font-size:13px}
   .step-title{font-size:17px}
@@ -621,6 +648,61 @@ var ALT = [
   'أمشي ١٠ دقايق بره', 'أشرب مياه باردة', 'أخد دش', 'أكلم صاحب',
   'أصلي أو أتأمل', 'أكتب اللي حاسه', 'أعمل حاجة بإيديا', 'أسمع حاجة هادية'
 ];
+/* ================= المكتبة: خمسة أسباب بتسبق الانتكاسة =================
+   الكلام هنا للشخص اللي بيتعافى نفسه، مش للمعالج. بلا مصطلحات ولا أرقام. */
+var LIB = [
+  {
+    k: 'rida',
+    t: 'الرضا الذاتي أو التهاون',
+    line: 'بعد شهور من الامتناع تبدأ تحس إنك بقيت كويس، فتشيل الجلسة من جدولك، وتوقف الدوا من نفسك، وترجع لنفس القهاوي والمناسبات. من بره كل حاجة طبيعية، لكن الحماية اللي كانت حواليك بتتفك واحدة واحدة.',
+    signs: [
+      'بتأجل الجلسة أو تشيلها بعد فترة هدوء.',
+      'بتوقف الدوا من غير ما تسأل طبيبك.',
+      '«أنا كويس، مش محتاج حد».'
+    ]
+  },
+  {
+    k: 'kasal',
+    t: 'الكسل والتأجيل واللامبالاة',
+    line: '«هبدأ بكرة». اليوم بيمشي من غير جدول، والنوم مقلوب، والأكل مهمل، والمهام الصغيرة بتتراكم. إنت مش بتعمل حاجة غلط، إنت بس مش بتعمل حاجة.',
+    signs: [
+      'بتأجل أو تغيب عن الجلسة أكتر من مرة.',
+      'نومك مقلوب، والغرفة والمظهر أهملتهم.',
+      '«مشغول» و«مش قادر» بقوا ردك الدايم.'
+    ]
+  },
+  {
+    k: 'ghurur',
+    t: 'الغرور واختبار النفس',
+    line: '«أنا أقوى من كده». تقعد مع نفس الناس، تدخل نفس المناسبات، تفضل على تواصل مع حد بيتعاطى، وتجرب «مرة واحدة أشوف نفسي». إنت بتحط نفسك في الامتحان عشان تثبت إنك نجحت.',
+    signs: [
+      'رجعت لمكان أو لناس من أيام التعاطي.',
+      '«مرة واحدة مش هتفرق».',
+      'بقيت ترفض النصيحة وتشيل المتابعة.'
+    ]
+  },
+  {
+    k: 'shughl',
+    t: 'فخ العمل والماديات',
+    line: 'بعد التعافي تبدأ تعوّض اللي فات بالشغل، أو تجري ورا الفلوس من غير سقف، أو تشتغل في مكان فيه سفر وسهر وضغط وفلوس سايبة على طول. الاجتهاد شكله فضيلة، وفي الحقيقة مقامرة.',
+    signs: [
+      'ساعات شغل بلا حدود، والجلسة بتتلغي عشان الشغل.',
+      'فلوس كبيرة بتتحرك من غير خطة ولا رقابة.',
+      'غايب عن البيت، وكل حاجة مبررة بالشغل.'
+    ]
+  },
+  {
+    k: 'alaqat',
+    t: 'العلاقات غير الصحية',
+    line: 'علاقة عاطفية سريعة في أول شهور التعافي، أو صداقة بتستنزفك، أو البيت بين اللوم والتمكين، أو شريك بيتعاطى. بتبدأ العلاقات دي وإنت في أضعف حالاتك العاطفية.',
+    signs: [
+      'خناق متكرر ومزاجك بيتغير بعد كل لقاء.',
+      'بتخبي العلاقة عن الناس اللي بتسندك.',
+      'قرارات كبيرة بسرعة: خطوبة، جواز، انتقال، سفر.'
+    ]
+  }
+];
+
 var MS = [1, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365, 500, 730, 1095];
 var MS_LABEL = {
   1: 'أول يوم', 3: '٣ أيام', 7: 'أسبوع', 14: 'أسبوعين', 21: '٣ أسابيع', 30: 'شهر',
@@ -685,7 +767,7 @@ var S = null;
 
 function blank() {
   return { v: 2, name: '', types: [], typeOther: '', start: todayISO(),
-           checkins: {}, journal: [], contacts: [], sos: [], slips: [], acts: [],
+           checkins: {}, journal: [], contacts: [], sos: [], slips: [], acts: [], lib: {},
            report: { org: REP_ORG, phone: REP_PHONE }, created: Date.now() };
 }
 function load() {
@@ -706,6 +788,9 @@ function load() {
         if (Array.isArray(o.sos)) d.sos = o.sos;
         if (Array.isArray(o.slips)) d.slips = o.slips;
         if (Array.isArray(o.acts)) d.acts = o.acts;
+        if (o.lib && typeof o.lib === 'object' && !Array.isArray(o.lib)) {
+          Object.keys(o.lib).forEach(function (k) { if (o.lib[k]) d.lib[k] = 1; });
+        }
         if (o.report && typeof o.report === 'object') {
           if (typeof o.report.org === 'string' && o.report.org.trim()) d.report.org = o.report.org;
           if (typeof o.report.phone === 'string' && o.report.phone.trim()) d.report.phone = o.report.phone;
@@ -1189,7 +1274,8 @@ function icon(name) {
     down: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
     up: '<path d="M12 20V8M7 13l5-5 5 5M5 4h14"/>',
     cal: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10.5h16M8.5 3.5v3M15.5 3.5v3"/>',
-    x: '<path d="M6 6l12 12M18 6L6 18"/>'
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    check: '<path d="M4.5 12.5l5 5L19.5 6.5"/>'
   }[name] || '';
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 }
@@ -1228,6 +1314,7 @@ function viewScreen() {
     case 'progress': return viewProgress();
     case 'report': return viewReport();
     case 'settings': return viewSettings();
+    case 'library': return viewLibrary();
     default: return viewHome();
   }
 }
@@ -1241,6 +1328,7 @@ function renderNav() {
     { k: 'checkin', t: 'سجّل' },
     { k: 'balance', t: 'التوازن' },
     { k: 'journal', t: 'اليوميات' },
+    { k: 'library', t: 'مكتبة' },
     { k: 'progress', t: 'تقدّم' }
   ];
   nav.innerHTML = items.map(function (it) {
@@ -1928,6 +2016,55 @@ function viewJournal() {
   '</div>';
 }
 
+/* ================= المكتبة ================= */
+function libTick(k) { return !!(S.lib && S.lib[k]); }
+
+function viewLibrary() {
+  var ticked = 0;
+  LIB.forEach(function (it) {
+    it.signs.forEach(function (s, i) { if (libTick(it.k + '-' + i)) ticked++; });
+  });
+
+  var cards = LIB.map(function (it, n) {
+    return '<div class="lib">' +
+      '<h2><span class="n">' + ar(n + 1) + '</span>' + esc(it.t) + '</h2>' +
+      '<p>' + esc(it.line) + '</p>' +
+      '<div class="lab">علامات إنذار</div>' +
+      '<ul class="signs">' + it.signs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+    '</div>';
+  }).join('');
+
+  var groups = LIB.map(function (it) {
+    var rows = it.signs.map(function (s, i) {
+      var k = it.k + '-' + i, on = libTick(k);
+      return '<button type="button" class="chk" aria-pressed="' + on + '" data-act="lib-tick" data-k="' + k + '">' +
+        '<span class="box">' + icon('check') + '</span>' +
+        '<span>' + esc(s) + '</span>' +
+      '</button>';
+    }).join('');
+    return '<div class="sec-title">' + esc(it.t) + '<i></i></div>' + rows;
+  }).join('');
+
+  return '' +
+  '<div class="sec">' +
+    '<div class="eyebrow" style="margin-top:2px"><i></i>مكتبة</div>' +
+    '<h1 style="font-family:var(--kufi);font-weight:800;font-size:19px;line-height:1.5;margin:4px 0 6px">خمسة أسباب بتسبق الانتكاسة</h1>' +
+    '<p class="muted">دي مش قائمة أخطاء، ودي مش حكم عليك. دي حاجات بتحصل لناس كتير في الطريق، وبتظهر قبل الانتكاسة بفترة. لو شفت واحدة منها في نفسك، دي فرصة تلاحظها بدري.</p>' +
+    '<div class="rule" style="margin:14px 0 0"></div>' +
+    '<div style="margin-top:14px">' + cards + '</div>' +
+
+    '<div class="rule" style="margin:4px 0 0"></div>' +
+    '<div class="eyebrow" style="margin-top:16px"><i></i>راجع نفسك</div>' +
+    '<p class="muted" style="margin-top:6px">اقرا العلامات بهدوء، وعلّم على اللي شايفها في نفسك دلوقتي. التأشير بيتحفظ على جهازك، ومحدش بيشوفه.</p>' +
+    groups +
+    '<p class="quiet">لو علّمت على حاجة، دي مش حكم عليك. دي سبب تكلم حد النهاردة، قبل ما تكبر لوحدك.</p>' +
+    (ticked ? '<button class="btn btn-ghost btn-sm" style="margin-top:12px" data-act="lib-clear">شيل التأشير كله</button>' : '') +
+    '<button class="btn btn-ghost" style="margin-top:12px" data-act="go" data-to="sos">محتاج تكلم حد دلوقتي</button>' +
+    '<div class="foot" style="padding:16px 0 0"><span>دي ملاحظات، مش تشخيص.</span><span>ص ' + ar(Math.max(1, dayNumber(todayISO()))) + '</span></div>' +
+    '<div style="height:16px"></div>' +
+  '</div>';
+}
+
 /* ================= التقدم: الرحلة كلها ================= */
 function viewProgress() {
   var cur = streakNow(), best = longestStreak();
@@ -2291,6 +2428,7 @@ function importFile(file) {
       sos: Array.isArray(d.sos) ? d.sos : [],
       slips: Array.isArray(d.slips) ? d.slips : [],
       acts: Array.isArray(d.acts) ? d.acts : [],
+      lib: (d.lib && typeof d.lib === 'object' && !Array.isArray(d.lib)) ? d.lib : {},
       report: (d.report && typeof d.report === 'object')
         ? { org: (typeof d.report.org === 'string' && d.report.org.trim()) ? d.report.org : REP_ORG,
             phone: (typeof d.report.phone === 'string' && d.report.phone.trim()) ? d.report.phone : REP_PHONE }
@@ -2474,6 +2612,22 @@ document.addEventListener('click', function (e) {
     window.scrollTo(0, 0);
     return;
   }
+  /* --- المكتبة --- */
+  if (act === 'lib-tick') {
+    var lk = t.getAttribute('data-k');
+    if (!S.lib) S.lib = {};
+    if (S.lib[lk]) delete S.lib[lk]; else S.lib[lk] = 1;
+    save();
+    var ly = window.scrollY;
+    render();
+    window.scrollTo(0, ly);
+    return;
+  }
+  if (act === 'lib-clear') {
+    if (!confirm('تشيل كل التأشير؟')) return;
+    S.lib = {}; save(); render(); return;
+  }
+
   if (act === 'print') { window.print(); return; }
 
   /* --- الإعدادات --- */
